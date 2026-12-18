@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BAB 6: Pendulangan Intan - Mulok Bahasa & Budaya Banjar</title>
+  <!-- Google Fonts: Fredoka (Display) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       CSS VARIABLES — PALET WARNA HARMONIS (WCAG AA COMPLIANT, NO NEON)
+       Tema: "Petualangan Kilau Cempaka"
+       ===================================================================== */
+    :root {
+      --primary: #1E6091;        /* Biru Sungai Martapura */
+      --primary-dark: #144366;
+      --primary-soft: #E0F2FE;
+      --secondary: #2D6A4F;      /* Hijau Tropis Banjar */
+      --secondary-soft: #D8F3DC;
+      --accent: #F4A261;         /* Kuning Emas Cempaka (CTA) */
+      --accent-hover: #E76F51;
+      --accent-dark: #C85A32;
+      --bg: #F0F7FA;             /* Latar lembut ramah mata */
+      --surface: #FFFFFF;
+      --text: #1F2937;           /* Kontras tinggi > 10:1 */
+      --text-muted: #4B5563;
+      --error: #D94E3B;          /* Oranye Bata lembut untuk koreksi */
+      --error-soft: #FDE8E4;
+      --border: #CBD5E1;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow: 0 8px 24px rgba(30, 96, 145, 0.12);
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Tipografi Dinamis (Mobile -> Desktop -> FID) */
+    h1, h2, h3, .font-display, button {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.2px;
+    }
+    p, li, label, input, textarea {
+      font-size: 1rem; /* 16px mobile */
+    }
+    @media (min-width: 768px) {
+      p, li, label, input, textarea { font-size: 1.125rem; } /* 18px desktop */
+    }
+    @media (min-width: 1400px) {
+      p, li, label, input, textarea { font-size: 1.375rem; } /* 22px FID */
+    }
+
+    /* =====================================================================
+       HEADER & NAVIGASI KONSISTEN
+       ===================================================================== */
+    .top-bar {
+      background: var(--primary);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .top-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+    .btn-audio {
+      background: var(--accent);
+      color: #1F2937;
+      border: none;
+      border-radius: 999px;
+      min-width: 48px;
+      min-height: 44px;
+      padding: 6px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--transition), background var(--transition);
+    }
+    .btn-audio:active { transform: scale(0.95); }
+
+    /* Global Progress Bar */
+    .global-progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+    .global-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+
+    /* Menu Navigasi 9 Item */
+    .nav-menu {
+      background: var(--surface);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 64px;
+      z-index: 90;
+    }
+    .nav-scroll {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    .nav-btn {
+      flex: 0 0 auto;
+      min-height: 52px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+    }
+    .nav-btn:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       CONTAINER & PAGE TRANSITIONS
+       ===================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+    .page {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+    .page.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bouncePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .anim-bounce { animation: bouncePop 0.35s ease; }
+    .anim-shake { animation: shakeSoft 0.35s ease; }
+
+    /* Card Surface */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #E2E8F0;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (min-width: 768px) {
+      .card { padding: 32px; }
+      .card-title { font-size: 2rem; }
+    }
+
+    /* Buttons (Min touch target 60px untuk FID) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 60px;
+      padding: 14px 28px;
+      border-radius: 16px;
+      border: none;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-accent {
+      background: var(--accent);
+      color: #1F2937;
+      box-shadow: 0 5px 0 #C87D3A;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+      box-shadow: 0 5px 0 #1B4332;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 3px solid var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Footer Navigasi Bawah Halaman */
+    .page-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* =====================================================================
+       COVER PAGE (BERANDA)
+       ===================================================================== */
+    .cover-hero {
+      background: linear-gradient(180deg, #CBE8F6 0%, #8FD3C8 60%, #52B788 100%);
+      border-radius: 28px;
+      padding: 36px 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border: 4px solid #fff;
+    }
+    @media (min-width: 860px) {
+      .cover-hero {
+        grid-template-columns: 1.25fr 0.75fr;
+        text-align: left;
+        padding: 48px 44px;
+      }
+    }
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+    .cover-title {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      color: #0F2F4A;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 768px) {
+      .cover-title { font-size: 2.6rem; }
+    }
+    @media (min-width: 1400px) {
+      .cover-title { font-size: 3rem; }
+    }
+    .cover-meta {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--text);
+      font-weight: 600;
+      text-align: left;
+    }
+    .mascot-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mascot-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--primary-soft);
+      border: 2px solid #93C5FD;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .mascot-box svg {
+      flex-shrink: 0;
+      width: 90px;
+      height: 90px;
+    }
+    @media (max-width: 600px) {
+      .mascot-box { flex-direction: column; text-align: center; }
+    }
+
+    /* =====================================================================
+       TABS (MATERI & AKTIVITAS)
+       ===================================================================== */
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      min-height: 54px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .tab-btn.active {
+      background: var(--secondary);
+      color: #fff;
+      border-color: #1B4332;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeSlide 0.3s ease; }
+
+    /* Grid Alat & Materi */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+    .info-card {
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       FEEDBACK BOX
+       ===================================================================== */
+    .feedback {
+      margin-top: 16px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-weight: 600;
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      border: 2px solid transparent;
+    }
+    .feedback.show { display: flex; }
+    .feedback.success {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: #14432A;
+    }
+    .feedback.error {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: #7A1F14;
+    }
+
+    /* =====================================================================
+       AKTIVITAS: TAP-TO-ORDER, MATCHING, SUSUN KATA
+       ===================================================================== */
+    .order-item {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      min-height: 64px;
+      transition: all var(--transition);
+    }
+    .order-item.selected {
+      border-color: var(--accent-hover);
+      background: #FFF7ED;
+    }
+    .order-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .letter-pool, .letter-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 68px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 2px dashed var(--primary);
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+    .letter-tile {
+      min-width: 56px;
+      min-height: 56px;
+      border-radius: 14px;
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--primary);
+    }
+    .letter-tile.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* =====================================================================
+       GAME EDUKASI: MISI DULANG INTAN
+       ===================================================================== */
+    .river-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .mound-btn {
+      min-height: 120px;
+      border-radius: 20px;
+      border: 3px solid #9A7B56;
+      background: linear-gradient(180deg, #E2C799 0%, #C69C6D 100%);
+      color: #3E2723;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      transition: transform var(--transition);
+    }
+    .mound-btn.dug-diamond {
+      background: linear-gradient(180deg, #E0F2FE 0%, #7DD3FC 100%);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+    .mound-btn.dug-empty {
+      background: #E2E8F0;
+      border-color: #94A3B8;
+      color: #475569;
+    }
+
+    /* =====================================================================
+       KUIS & PILIHAN GANDA
+       ===================================================================== */
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      min-height: 62px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all var(--transition);
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.correct {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      color: #14432A;
+    }
+    .option-btn.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: #7A1F14;
+    }
+
+    /* Badge & Result */
+    .result-hero {
+      text-align: center;
+      padding: 24px;
+      background: var(--primary-soft);
+      border-radius: 22px;
+      margin-bottom: 20px;
+    }
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      border: 8px solid var(--accent);
+    }
+
+    /* Refleksi Emoji & Star */
+    .emoji-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 12px 0 20px;
+    }
+    .emoji-btn {
+      min-width: 110px;
+      min-height: 76px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .emoji-btn span { font-size: 0.9rem; }
+    .emoji-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .star-btn {
+      font-size: 2.4rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #CBD5E1;
+      min-width: 56px;
+      min-height: 56px;
+    }
+    .star-btn.active { color: #F59E0B; }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      margin-top: 8px;
+    }
+
+    footer.site-footer {
+      text-align: center;
+      padding: 20px 16px;
+      background: var(--primary-dark);
+      color: #E2E8F0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR: Identitas Singkat, Poin, Audio & Progress Bar Global -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <span>💎</span>
+        <span>Pendulangan Intan Banjar</span>
+      </div>
+      <div class="hud-stats">
+        <div class="stat-pill" title="Poin Bintang">⭐ <span id="hudPoints">0</span></div>
+        <button class="btn-audio" id="btnToggleAudio" onclick="toggleAudio()" aria-label="Nyalakan atau matikan suara">
+          <span id="audioIcon">🔊</span> <span id="audioText">Suara</span>
+        </button>
+      </div>
+    </div>
+    <div class="global-progress-wrap">
+      <div class="global-progress-bar" id="globalProgressBar"></div>
+    </div>
+  </header>
+
+  <!-- MENU NAVIGASI KONSISTEN (9 ITEM) -->
+  <nav class="nav-menu" aria-label="Menu Utama">
+    <div class="nav-scroll">
+      <button class="nav-btn active" data-page="beranda" onclick="goToPage('beranda')">🏠 Beranda</button>
+      <button class="nav-btn" data-page="apersepsi" onclick="goToPage('apersepsi')">💡 Apersepsi</button>
+      <button class="nav-btn" data-page="materi" onclick="goToPage('materi')">📖 Materi</button>
+      <button class="nav-btn" data-page="aktivitas" onclick="goToPage('aktivitas')">🎯 Aktivitas</button>
+      <button class="nav-btn" data-page="game" onclick="goToPage('game')">🎮 Game</button>
+      <button class="nav-btn" data-page="latihan" onclick="goToPage('latihan')">📝 Latihan</button>
+      <button class="nav-btn" data-page="kuis" onclick="goToPage('kuis')">❓ Kuis</button>
+      <button class="nav-btn" data-page="hasil" onclick="goToPage('hasil')">🏆 Hasil</button>
+      <button class="nav-btn" data-page="refleksi" onclick="goToPage('refleksi')">💭 Refleksi</button>
+      <button class="nav-btn" data-page="petunjuk" onclick="goToPage('petunjuk')">📋 Petunjuk</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- =================================================================
+         1. HALAMAN BERANDA (COVER)
+         ================================================================= -->
+    <section id="page-beranda" class="page active">
+      <div class="cover-hero">
+        <div>
+          <span class="cover-badge">Mulok Bahasa dan Budaya Banjar • Kelas 6 SD (Fase C)</span>
+          <h1 class="cover-title">BAB 6: KEKAYAAN ALAM &amp; INDUSTRI LOKAL<br>(PENDULANGAN INTAN)</h1>
+          <div class="cover-meta">
+            <div>🎯 <strong>Tujuan:</strong> Mengenal proses pendulangan intan tradisional masyarakat Banjar</div>
+            <div>⏱️ <strong>Alokasi Waktu:</strong> 3 × 35 Menit</div>
+            <div>👨‍🏫 <strong>Pembuat:</strong> Muhammad Agus Salim, S.Pd</div>
+          </div>
+          <div>
+            <button class="btn btn-accent" onclick="startAdventure()">
+              MULAI PETUALANGAN ▶
+            </button>
+          </div>
+        </div>
+        <div class="mascot-stage" id="coverMascotStage">
+          <!-- SVG Maskot Amat dirender via JS agar konsisten -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         2. HALAMAN APERSEPSI & PERTANYAAN PEMANTIK
+         ================================================================= -->
+    <section id="page-apersepsi" class="page">
+      <div class="card">
+        <h2 class="card-title">💡 Apersepsi &amp; Pertanyaan Pemantik</h2>
+        <div class="mascot-box">
+          <div class="mascot-slot" data-mood="think"></div>
+          <div>
+            <p><strong>Halo, Kawan! Aku Amat.</strong></p>
+            <p>Pernahkah kamu melihat batu intan yang berkilau di Martapura? Tahukah kamu dari mana asal batu intan itu, dan bagaimana cara orang Banjar menemukannya dari dalam tanah di daerah Cempaka?</p>
+          </div>
+        </div>
+
+        <p style="font-weight: 700; margin-bottom: 12px;">Menurutmu, bagaimana batu intan pertama kali ditemukan di alam?</p>
+        <div id="apersepsiOptions">
+          <button class="option-btn" onclick="checkApersepsi(false, this)">A. Sudah langsung berkilau dan tergantung di pohon seperti buah</button>
+          <button class="option-btn" onclick="checkApersepsi(true, this)">B. Tersembunyi di dalam tanah berpasir dan harus didulang dengan air</button>
+          <button class="option-btn" onclick="checkApersepsi(false, this)">C. Dicetak langsung di pabrik plastik lalu diwarnai</button>
+        </div>
+        <div id="apersepsiFeedback" class="feedback"></div>
+
+        <div class="page-nav-footer">
+          <button class="btn btn-outline" onclick="goToPage('beranda')">⬅ Beranda</button>
+          <button class="btn btn-primary" onclick="goToPage('materi')">Lanjut ke Materi ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. HALAMAN MATERI INTI (CHUNKING 4 TAB)
+         ================================================================= -->
+    <section id="page-materi" class="page">
+      <div class="card">
+        <h2 class="card-title">📖 Materi: Pendulangan Intan Banjar</h2>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="openTab('materi', 'm1', this)">1. Apa itu Mendulang?</button>
+          <button class="tab-btn" onclick="openTab('materi', 'm2', this)">2. Alat Tradisional</button>
+          <button class="tab-btn" onclick="openTab('materi', 'm3', this)">3. Urutan Proses</button>
+          <button class="tab-btn" onclick="openTab('materi', 'm4', this)">4. Kosakata &amp; Nilai</button>
+        </div>
+
+        <!-- Tab 1 -->
+        <div id="m1" class="tab-panel active">
+          <div class="mascot-box">
+            <div class="mascot-slot" data-mood="happy"></div>
+            <div>
+              <p><strong>Pendulangan intan</strong> adalah pekerjaan tradisional masyarakat Banjar untuk mencari batu intan di dalam tanah berpasir menggunakan air dan dulang kayu.</p>
+              <p>Di Kalimantan Selatan, lokasi pendulangan intan paling terkenal berada di <strong>Cempaka (Banjarbaru)</strong> dan hasil intannya banyak diasah serta diperjualbelikan di <strong>Martapura</strong>.</p>
+            </div>
+          </div>
+
+          <!-- Video Edukasi: Pemutar Video Lokal (MP4) -->
+          <div style="margin-bottom: 20px; background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 18px; padding: 16px;">
+          <!-- Video Edukasi: Embed YouTube Responsif (16:9) -->
+          <div style="margin-bottom: 20px; background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 18px; padding: 16px;">
+            <h3 style="color: var(--primary); margin-bottom: 10px; font-size: 1.25rem;">🎬 Video Pembelajaran: Mengenal Pendulangan Intan</h3>
+            <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; border-radius: 14px; overflow: hidden; background: #000;">
+              <iframe
+                src="https://www.youtube.com/embed/C7QPqc7CQCo?start=12&rel=0"
+                title="Video Pembelajaran Pendulangan Intan"
+                style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.95rem; color: var(--text-muted);">
+              Sumber video: <a href="https://www.youtube.com/watch?v=C7QPqc7CQCo&t=12s" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 700; text-decoration: underline;">Tonton di YouTube (mulai detik ke-12) ↗</a>
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="info-card">
+              <div class="step-badge">📍</div>
+              <div>
+                <h3>Pusat Pendulangan</h3>
+                <p>Desa Cempaka dikenal sejak lama sebagai tempat masyarakat mendulang intan secara turun-temurun.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">🤝</div>
+              <div>
+                <h3>Gotong Royong</h3>
+                <p>Para pendulang biasanya bekerja berkelompok dan saling membantu saat menggali serta memindahkan tanah.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2 -->
+        <div id="m2" class="tab-panel">
+          <p style="margin-bottom: 14px;">Kenali alat-alat tradisional yang dipakai para pendulang intan Banjar:</p>
+          <div class="grid-2">
+            <div class="info-card">
+              <div class="step-badge">🥣</div>
+              <div>
+                <h3>Linggangan (Dulang Kayu)</h3>
+                <p>Wadah kayu berbentuk bulat seperti kerucut dangkal untuk memutar dan mencuci tanah di atas air.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">🧺</div>
+              <div>
+                <h3>Limas / Bakul</h3>
+                <p>Wadah untuk mengangkut tanah atau pasir yang sudah digali dari lubang galian menuju tempat mencuci.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">⛏️</div>
+              <div>
+                <h3>Linggis &amp; Cangkul</h3>
+                <p>Alat untuk menggali lapisan tanah hingga mencapai lapisan pasir berkerikil yang mengandung intan.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">👒</div>
+              <div>
+                <h3>Tanggui</h3>
+                <p>Topi lebar dari anyaman daun nipah/purun untuk melindungi kepala pendulang dari terik matahari.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3 -->
+        <div id="m3" class="tab-panel">
+          <p style="margin-bottom: 14px;">Berikut adalah <strong>4 tahap utama</strong> proses pendulangan intan tradisional:</p>
+          <div class="grid-2">
+            <div class="info-card">
+              <div class="step-badge">1</div>
+              <div>
+                <h3>Menggali Tanah (Galuh)</h3>
+                <p>Pendulang menggali lubang tanah menggunakan linggis dan cangkul hingga menemukan lapisan pasir berkerikil.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">2</div>
+              <div>
+                <h3>Mencuci &amp; Memutar Linggangan</h3>
+                <p>Tanah dimasukkan ke dalam <em>linggangan</em> lalu diputar-putar perlahan di permukaan air sungai/kolam.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">3</div>
+              <div>
+                <h3>Memisahkan Lumpur &amp; Kerikil</h3>
+                <p>Lumpur ringan akan hanyut bersama air, sedangkan kerikil berat (termasuk intan) mengendap di tengah dulang.</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">4</div>
+              <div>
+                <h3>Memilih Batu Intan Kasar</h3>
+                <p>Pendulang memeriksa kerikil dengan teliti untuk menemukan <strong>galuh</strong> (batu intan kasar) yang berkilau.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4 -->
+        <div id="m4" class="tab-panel">
+          <div class="grid-2">
+            <div class="info-card">
+              <div class="step-badge">🗣️</div>
+              <div>
+                <h3>Kosakata Bahasa Banjar</h3>
+                <ul style="padding-left: 18px;">
+                  <li><strong>Pendulang:</strong> Orang yang mencari intan dengan dulang.</li>
+                  <li><strong>Linggangan:</strong> Dulang kayu berbentuk kerucut.</li>
+                  <li><strong>Galuh:</strong> Sebutan tradisional untuk batu intan kasar.</li>
+                  <li><strong>Tanggui:</strong> Topi anyaman lebar khas Banjar.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="step-badge">🌟</div>
+              <div>
+                <h3>Nilai Luhur yang Diteladani</h3>
+                <ul style="padding-left: 18px;">
+                  <li><strong>Sabar &amp; Tekun:</strong> Mencari intan membutuhkan waktu dan ketelitian.</li>
+                  <li><strong>Jujur:</strong> Menjaga kepercayaan sesama anggota kelompok.</li>
+                  <li><strong>Pantang Menyerah:</strong> Tetap semangat meski belum langsung mendapat hasil.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn btn-outline" onclick="goToPage('apersepsi')">⬅ Apersepsi</button>
+          <button class="btn btn-primary" onclick="goToPage('aktivitas')">Lanjut ke Aktivitas ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. HALAMAN AKTIVITAS INTERAKTIF (3 TAB)
+         ================================================================= -->
+    <section id="page-aktivitas" class="page">
+      <div class="card">
+        <h2 class="card-title">🎯 Aktivitas Interaktif</h2>
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="openTab('aktivitas', 'act1', this)">A. Urutkan Proses</button>
+          <button class="tab-btn" onclick="openTab('aktivitas', 'act2', this)">B. Jodohkan Alat</button>
+          <button class="tab-btn" onclick="openTab('aktivitas', 'act3', this)">C. Susun Kata Banjar</button>
+        </div>
+
+        <!-- Aktivitas A: Tap-to-Order (ramah FID & Mobile) -->
+        <div id="act1" class="tab-panel active">
+          <p style="margin-bottom: 12px;"><strong>Instruksi:</strong> Klik/sentuh tahap-tahap berikut sesuai urutan proses pendulangan intan dari <strong>1 sampai 4</strong>!</p>
+          <div id="orderList"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button class="btn btn-accent" onclick="checkOrderActivity()">✓ Periksa Urutan</button>
+            <button class="btn btn-outline" onclick="resetOrderActivity()">↺ Ulangi</button>
+          </div>
+          <div id="orderFeedback" class="feedback"></div>
+        </div>
+
+        <!-- Aktivitas B: Matching -->
+        <div id="act2" class="tab-panel">
+          <p style="margin-bottom: 12px;"><strong>Instruksi:</strong> Pilih fungsi yang paling tepat untuk setiap alat tradisional Banjar di bawah ini!</p>
+          <div class="info-card" style="margin-bottom:12px; flex-direction:column;">
+            <label><strong>1. Linggangan</strong> berfungsi untuk...</label>
+            <select id="match1" style="min-height:52px; width:100%; border-radius:12px; padding:8px; border:2px solid var(--border); font-size:1rem;">
+              <option value="">-- Pilih Fungsi --</option>
+              <option value="topi">Melindungi kepala dari panas matahari</option>
+              <option value="dulang">Memutar dan mencuci tanah di atas air</option>
+              <option value="gali">Menggali lubang tanah</option>
+            </select>
+          </div>
+          <div class="info-card" style="margin-bottom:12px; flex-direction:column;">
+            <label><strong>2. Tanggui</strong> berfungsi untuk...</label>
+            <select id="match2" style="min-height:52px; width:100%; border-radius:12px; padding:8px; border:2px solid var(--border); font-size:1rem;">
+              <option value="">-- Pilih Fungsi --</option>
+              <option value="topi">Melindungi kepala dari panas matahari</option>
+              <option value="dulang">Memutar dan mencuci tanah di atas air</option>
+              <option value="gali">Menggali lubang tanah</option>
+            </select>
+          </div>
+          <div class="info-card" style="margin-bottom:12px; flex-direction:column;">
+            <label><strong>3. Linggis &amp; Cangkul</strong> berfungsi untuk...</label>
+            <select id="match3" style="min-height:52px; width:100%; border-radius:12px; padding:8px; border:2px solid var(--border); font-size:1rem;">
+              <option value="">-- Pilih Fungsi --</option>
+              <option value="topi">Melindungi kepala dari panas matahari</option>
+              <option value="dulang">Memutar dan mencuci tanah di atas air</option>
+              <option value="gali">Menggali lubang tanah</option>
+            </select>
+          </div>
+          <button class="btn btn-accent" onclick="checkMatching()">✓ Periksa Jodoh</button>
+          <div id="matchFeedback" class="feedback"></div>
+        </div>
+
+        <!-- Aktivitas C: Susun Kata -->
+        <div id="act3" class="tab-panel">
+          <p style="margin-bottom: 10px;"><strong>Instruksi:</strong> Susun huruf acak berikut menjadi nama dulang kayu khas Banjar! (Petunjuk: 10 huruf)</p>
+          <div class="letter-answer" id="letterAnswer"></div>
+          <div class="letter-pool" id="letterPool"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-accent" onclick="checkWordPuzzle()">✓ Cek Kata</button>
+            <button class="btn btn-outline" onclick="resetWordPuzzle()">↺ Ulangi Huruf</button>
+          </div>
+          <div id="wordFeedback" class="feedback"></div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn btn-outline" onclick="goToPage('materi')">⬅ Materi</button>
+          <button class="btn btn-primary" onclick="goToPage('game')">Lanjut ke Game ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. HALAMAN GAME EDUKASI: MISI DULANG INTAN
+         ================================================================= -->
+    <section id="page-game" class="page">
+      <div class="card">
+        <h2 class="card-title">🎮 Game Edukasi: Misi Dulang Intan</h2>
+        <div class="mascot-box">
+          <div class="mascot-slot" data-mood="proud"></div>
+          <div>
+            <p><strong>Ayo bantu Amat mencari 5 "Intan Pengetahuan"!</strong></p>
+            <p>Klik/sentuh gundukan pasir di sungai Cempaka. Setiap intan yang ditemukan akan membuka fakta unik budaya Banjar!</p>
+            <p><strong>Intan ditemukan: <span id="diamondCount">0</span> / 5</strong></p>
+          </div>
+        </div>
+
+        <div class="river-grid" id="riverGrid"></div>
+        <div id="gameFeedback" class="feedback"></div>
+
+        <div style="margin-top: 14px;">
+          <button class="btn btn-outline" onclick="initDiamondGame()">↺ Main Lagi</button>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn btn-outline" onclick="goToPage('aktivitas')">⬅ Aktivitas</button>
+          <button class="btn btn-primary" onclick="goToPage('latihan')">Lanjut ke Latihan ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. HALAMAN LATIHAN DENGAN FEEDBACK LANGSUNG & HINT
+         ================================================================= -->
+    <section id="page-latihan" class="page">
+      <div class="card">
+        <h2 class="card-title">📝 Latihan Cepat (Dengan Petunjuk)</h2>
+        <p style="margin-bottom: 16px;">Uji pemahamanmu! Jika jawabanmu belum tepat, baca petunjuk korektif lalu coba lagi ya.</p>
+        <div id="latihanContainer"></div>
+
+        <div class="page-nav-footer">
+          <button class="btn btn-outline" onclick="goToPage('game')">⬅ Game</button>
+          <button class="btn btn-primary" onclick="goToPage('kuis')">Lanjut ke Kuis Akhir ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. HALAMAN KUIS AKHIR (10 SOAL)
+         ================================================================= -->
+    <section id="page-kuis" class="page">
+      <div class="card">
+        <h2 class="card-title">❓ Kuis Akhir (10 Soal)</h2>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:700;">
+          <span id="quizCounter">Soal 1 dari 10</span>
+          <span id="quizScoreLive">Benar: 0</span>
+        </div>
+        <div class="global-progress-wrap" style="background:#E2E8F0; border-radius:999px; height:12px; margin-bottom:20px;">
+          <div id="quizProgressBar" style="height:100%; width:10%; background:var(--secondary); border-radius:999px; transition:width 0.3s ease;"></div>
+        </div>
+
+        <div id="quizStage"></div>
+        <div id="quizFeedback" class="feedback"></div>
+        <div style="margin-top: 16px;">
+          <button class="btn btn-primary" id="btnNextQuiz" style="display:none;" onclick="nextQuizQuestion()">Soal Berikutnya ➡</button>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn btn-outline" onclick="goToPage('latihan')">⬅ Latihan</button>
+          <button class="btn btn-outline" onclick="resetQuiz()">↺ Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. HALAMAN HASIL BELAJAR & PENUTUP
+         ================================================================= -->
+    <section id="page-hasil" class="page">
+      <div class="card">
+        <h2 class="card-title">🏆 Hasil Belajar &amp; Pencapaian</h2>
+        <div class="result-hero">
+          <div class="score-circle" id="finalScoreCircle">0</div>
+          <h3 id="resultBadgeTitle" style="font-size:1.8rem; color:var(--primary); margin-bottom:8px;">Ayo Selesaikan Kuis!</h3>
+          <p id="resultSummary">Kerjakan 10 soal di halaman Kuis Akhir untuk melihat skor, badge, dan rekomendasi belajarmu.</p>
+          <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:16px; font-weight:700;">
+            <span class="stat-pill" style="background:#D8F3DC; color:#14432A;">✓ Benar: <span id="resCorrect">0</span></span>
+            <span class="stat-pill" style="background:#FDE8E4; color:#7A1F14;">✗ Salah: <span id="resWrong">0</span></span>
+            <span class="stat-pill" style="background:#FEF3C7; color:#92400E;">⭐ Poin Total: <span id="resPoints">0</span></span>
+            <span class="stat-pill" style="background:#E0E7FF; color:#3730A3;">⏱️ Waktu: <span id="resTime">0 dtk</span></span>
+          </div>
+        </div>
+
+        <div class="mascot-box">
+          <div class="mascot-slot" data-mood="proud"></div>
+          <div>
+            <p id="resultRecommendation"><strong>Pesan dari Amat:</strong> Tetap semangat belajar mengenal kekayaan budaya daerah kita, Banjar!</p>
+          </div>
+        </div>
+
+        <div class="page-nav-footer">
+          <button class="btn btn-outline" onclick="goToPage('kuis')">↺ Ulangi Kuis</button>
+          <button class="btn btn-accent" onclick="goToPage('refleksi')">Isi Refleksi ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         9. HALAMAN REFLEKSI PESERTA DIDIK
+         ================================================================= -->
+    <section id="page-refleksi" class="page">
+      <div class="card">
+        <h2 class="card-title">💭 Refleksi Peserta Didik</h2>
+        <p style="font-weight:700;">1. Apa yang paling kamu rasakan setelah belajar hari ini?</p>
+        <div class="emoji-row">
+          <button class="emoji-btn" onclick="selectEmoji('Senang Sekali!', this)">😄<span>Senang</span></button>
+          <button class="emoji-btn" onclick="selectEmoji('Bangga Budaya Banjar!', this)">🤩<span>Bangga</span></button>
+          <button class="emoji-btn" onclick="selectEmoji('Masih Ingin Belajar', this)">🤔<span>Penasaran</span></button>
+        </div>
+
+        <p style="font-weight:700;">2. Seberapa paham kamu tentang proses pendulangan intan?</p>
+        <div style="margin: 8px 0 18px;">
+          <button class="star-btn" onclick="setRating(1)">★</button>
+          <button class="star-btn" onclick="setRating(2)">★</button>
+          <button class="star-btn" onclick="setRating(3)">★</button>
+          <button class="star-btn" onclick="setRating(4)">★</button>
+          <button class="star-btn" onclick="setRating(5)">★</button>
+        </div>
+
+        <p style="font-weight:700;">3. Bagian mana yang masih sulit atau ingin kamu pelajari lebih lanjut?</p>
+        <textarea id="refleksiText" placeholder="Tuliskan ceritamu di sini..."></textarea>
+
+        <div style="margin-top: 16px;">
+          <button class="btn btn-accent" onclick="saveReflection()">💾 Simpan Refleksi</button>
+        </div>
+        <div id="refleksiFeedback" class="feedback"></div>
+
+        <div class="mascot-box" style="margin-top:24px;">
+          <div class="mascot-slot" data-mood="happy"></div>
+          <div>
+            <h3>Selamat! Kamu Hebat Hari Ini!</h3>
+            <p>Teruslah mencintai budaya lokal Banjar dan rajin belajar. Sampai jumpa di petualangan berikutnya!</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn btn-primary" onclick="goToPage('beranda')">🏠 Kembali ke Beranda</button>
+              <button class="btn btn-outline" onclick="resetAllProgress()">↺ Ulangi Media</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         10. HALAMAN PETUNJUK PENGGUNAAN
+         ================================================================= -->
+    <section id="page-petunjuk" class="page">
+      <div class="card">
+        <h2 class="card-title">📋 Petunjuk Penggunaan Media</h2>
+        <div class="grid-2">
+          <div class="info-card"><div class="step-badge">🏠</div><div><h3>Beranda</h3><p>Halaman pembuka dengan tombol Mulai Petualangan.</p></div></div>
+          <div class="info-card"><div class="step-badge">📖</div><div><h3>Materi</h3><p>Berisi 4 bagian ringkas tentang pendulangan intan Banjar.</p></div></div>
+          <div class="info-card"><div class="step-badge">🎯</div><div><h3>Aktivitas</h3><p>Latihan seru: mengurutkan proses, menjodohkan alat, dan menyusun kata.</p></div></div>
+          <div class="info-card"><div class="step-badge">🎮</div><div><h3>Game</h3><p>Klik gundukan pasir untuk menemukan 5 Intan Pengetahuan.</p></div></div>
+          <div class="info-card"><div class="step-badge">📝</div><div><h3>Latihan</h3><p>Soal pemahaman cepat lengkap dengan petunjuk jika belum tepat.</p></div></div>
+          <div class="info-card"><div class="step-badge">❓</div><div><h3>Kuis &amp; Hasil</h3><p>10 soal evaluasi akhir dengan skor otomatis dan badge penghargaan.</p></div></div>
+        </div>
+        <div class="page-nav-footer">
+          <button class="btn btn-primary" onclick="goToPage('beranda')">Kembali ke Beranda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 <strong>Muhammad Agus Salim, S.Pd</strong> — Mulok Bahasa dan Budaya Banjar Kelas 6 SD (Fase C)
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT — LOGIKA INTERAKTIF, SVG MASKOT, AUDIO & LOCALSTORAGE
+       ===================================================================== -->
+  <script>
+    /* -------------------- STATE & LOCALSTORAGE -------------------- */
+    const STORAGE_KEY = 'mpi_intan_banjar_v1';
+    let state = {
+      points: 0,
+      visited: ['beranda'],
+      audioEnabled: true,
+      quizCorrect: 0,
+      quizWrong: 0,
+      quizTimeSec: 0,
+      quizDone: false
+    };
+    let quizStartTimestamp = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {}
+      updateHUD();
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function addPoints(amount) {
+      state.points += amount;
+      updateHUD();
+      saveState();
+    }
+    function updateHUD() {
+      document.getElementById('hudPoints').textContent = state.points;
+      const totalPages = 9;
+      const pct = Math.min(100, Math.round((state.visited.length / totalPages) * 100));
+      document.getElementById('globalProgressBar').style.width = pct + '%';
+      document.getElementById('audioIcon').textContent = state.audioEnabled ? '🔊' : '🔇';
+      document.getElementById('audioText').textContent = state.audioEnabled ? 'Suara' : 'Mati';
+    }
+
+    /* -------------------- AUDIO / NARASI (WEB SPEECH API) -------------------- */
+    function toggleAudio() {
+      state.audioEnabled = !state.audioEnabled;
+      updateHUD();
+      saveState();
+      if (!state.audioEnabled && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    }
+    function speakText(text) {
+      if (!state.audioEnabled || !window.speechSynthesis) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'id-ID';
+        utter.rate = 0.98;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    /* -------------------- MASKOT SVG "AMAT" (FLAT DESIGN) -------------------- */
+    function getMascotSVG(mood = 'happy', size = 220) {
+      let mouth = '<path d="M88 122 Q100 135 112 122" stroke="#1F2937" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      if (mood === 'think') {
+        mouth = '<path d="M90 126 Q100 122 110 126" stroke="#1F2937" stroke-width="4" fill="none" stroke-linecap="round"/>';
+      } else if (mood === 'proud') {
+        mouth = '<path d="M84 120 Q100 140 116 120 Z" fill="#D94E3B"/>';
+      }
+      return `
+        <svg viewBox="0 0 200 220" width="${size}" height="${size}" role="img" aria-label="Maskot Amat Si Pendulang Cilik">
+          <!-- Lingkaran Latar -->
+          <circle cx="100" cy="110" r="88" fill="#E0F2FE" stroke="#FFFFFF" stroke-width="6"/>
+          <!-- Badan / Kaus Biru -->
+          <path d="M55 190 Q100 142 145 190 L145 202 L55 202 Z" fill="#1E6091"/>
+          <!-- Leher -->
+          <rect x="88" y="138" width="24" height="18" rx="8" fill="#F2C9A0"/>
+          <!-- Kepala -->
+          <circle cx="100" cy="106" r="38" fill="#F2C9A0"/>
+          <!-- Topi Tanggui Khas Banjar -->
+          <path d="M35 86 Q100 24 165 86 Z" fill="#F4A261" stroke="#C87D3A" stroke-width="4"/>
+          <path d="M58 84 Q100 44 142 84" stroke="#E9C46A" stroke-width="3" fill="none"/>
+          <!-- Mata -->
+          <circle cx="86" cy="104" r="5" fill="#1F2937"/>
+          <circle cx="114" cy="104" r="5" fill="#1F2937"/>
+          <!-- Pipi -->
+          <circle cx="76" cy="116" r="6" fill="#F4978E" opacity="0.55"/>
+          <circle cx="124" cy="116" r="6" fill="#F4978E" opacity="0.55"/>
+          ${mouth}
+          <!-- Dulang Linggangan & Intan Berkilau -->
+          <ellipse cx="145" cy="170" rx="34" ry="12" fill="#8D5524" stroke="#5C3A21" stroke-width="3"/>
+          <polygon points="145,146 156,158 145,168 134,158" fill="#7DD3FC" stroke="#1E6091" stroke-width="2"/>
+        </svg>
+      `;
+    }
+    function renderAllMascots() {
+      const coverStage = document.getElementById('coverMascotStage');
+      if (coverStage) coverStage.innerHTML = getMascotSVG('happy', 260);
+      document.querySelectorAll('.mascot-slot').forEach(slot => {
+        const mood = slot.getAttribute('data-mood') || 'happy';
+        slot.innerHTML = getMascotSVG(mood, 90);
+      });
+    }
+
+    /* -------------------- NAVIGASI SPA -------------------- */
+    function goToPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.page === pageId);
+      });
+
+      if (!state.visited.includes(pageId)) {
+        state.visited.push(pageId);
+        saveState();
+      }
+      updateHUD();
+      if (pageId === 'kuis' && !quizStartTimestamp) quizStartTimestamp = Date.now();
+      if (pageId === 'hasil') renderResultPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function startAdventure() {
+      speakText('Selamat datang di petualangan pendulangan intan Banjar! Ayo mulai dari apersepsi.');
+      goToPage('apersepsi');
+    }
+    function openTab(group, tabId, btn) {
+      const section = btn.closest('.card');
+      section.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+
+    /* -------------------- APERSEPSI -------------------- */
+    function checkApersepsi(isCorrect, btn) {
+      const fb = document.getElementById('apersepsiFeedback');
+      document.querySelectorAll('#apersepsiOptions .option-btn').forEach(b => {
+        b.classList.remove('correct', 'wrong');
+      });
+      if (isCorrect) {
+        btn.classList.add('correct', 'anim-bounce');
+        fb.className = 'feedback show success';
+        fb.innerHTML = '<span>✓</span><span>Hebat! Batu intan tersembunyi di dalam lapisan tanah berpasir dan harus didulang dengan air agar terpisah dari lumpur. (+10 Poin)</span>';
+        addPoints(10);
+        speakText('Hebat! Jawabanmu tepat sekali.');
+      } else {
+        btn.classList.add('wrong', 'anim-shake');
+        fb.className = 'feedback show error';
+        fb.innerHTML = '<span>✗</span><span>Belum tepat. Coba pikirkan kembali: di mana para pendulang biasanya menggali untuk mencari intan?</span>';
+        speakText('Belum tepat, coba pilih jawaban lainnya ya.');
+      }
+    }
+
+    /* -------------------- AKTIVITAS A: TAP-TO-ORDER -------------------- */
+    const correctOrder = [
+      { id: 1, text: 'Menggali tanah berpasir menggunakan linggis dan cangkul' },
+      { id: 2, text: 'Mencuci & memutar tanah di dalam linggangan di atas air' },
+      { id: 3, text: 'Memisahkan lumpur ringan hingga kerikil berat mengendap' },
+      { id: 4, text: 'Memilih batu intan kasar (galuh) dengan teliti' }
+    ];
+    let selectedOrder = [];
+
+    function initOrderActivity() {
+      selectedOrder = [];
+      const shuffled = [...correctOrder].sort(() => Math.random() - 0.5);
+      const list = document.getElementById('orderList');
+      list.innerHTML = '';
+      shuffled.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'order-item';
+        div.dataset.id = item.id;
+        div.innerHTML = `<span>${item.text}</span><span class="order-num">?</span>`;
+        div.onclick = () => toggleOrderSelect(div, item.id);
+        list.appendChild(div);
+      });
+      document.getElementById('orderFeedback').className = 'feedback';
+    }
+    function toggleOrderSelect(el, id) {
+      const idx = selectedOrder.indexOf(id);
+      if (idx > -1) {
+        selectedOrder.splice(idx, 1);
+      } else {
+        selectedOrder.push(id);
+      }
+      document.querySelectorAll('#orderList .order-item').forEach(item => {
+        const itemId = Number(item.dataset.id);
+        const pos = selectedOrder.indexOf(itemId);
+        const num = item.querySelector('.order-num');
+        if (pos > -1) {
+          item.classList.add('selected');
+          num.textContent = pos + 1;
+        } else {
+          item.classList.remove('selected');
+          num.textContent = '?';
+        }
+      });
+    }
+    function checkOrderActivity() {
+      const fb = document.getElementById('orderFeedback');
+      if (selectedOrder.length < 4) {
+        fb.className = 'feedback show error';
+        fb.innerHTML = '<span>✗</span><span>Klik keempat langkah terlebih dahulu agar urutannya lengkap (1–4)!</span>';
+        return;
+      }
+      const isRight = selectedOrder.every((val, i) => val === correctOrder[i].id);
+      if (isRight) {
+        fb.className = 'feedback show success anim-bounce';
+        fb.innerHTML = '<span>✓</span><span>Luar biasa! Urutan proses pendulangan intanmu 100% benar! (+20 Poin)</span>';
+        addPoints(20);
+        speakText('Luar biasa! Urutan proses pendulangan intanmu benar.');
+      } else {
+        fb.className = 'feedback show error anim-shake';
+        fb.innerHTML = '<span>✗</span><span>Urutannya belum pas. Petunjuk: Selalu mulai dari menggali tanah, lalu mencuci, memisahkan lumpur, dan terakhir memilih intan.</span>';
+      }
+    }
+    function resetOrderActivity() { initOrderActivity(); }
+
+    /* -------------------- AKTIVITAS B: MATCHING -------------------- */
+    function checkMatching() {
+      const m1 = document.getElementById('match1').value;
+      const m2 = document.getElementById('match2').value;
+      const m3 = document.getElementById('match3').value;
+      const fb = document.getElementById('matchFeedback');
+      if (!m1 || !m2 || !m3) {
+        fb.className = 'feedback show error';
+        fb.innerHTML = '<span>✗</span><span>Lengkapi semua pilihan terlebih dahulu ya!</span>';
+        return;
+      }
+      if (m1 === 'dulang' && m2 === 'topi' && m3 === 'gali') {
+        fb.className = 'feedback show success anim-bounce';
+        fb.innerHTML = '<span>✓</span><span>Tepat semua! Kamu sudah mengenal alat tradisional pendulangan intan Banjar. (+20 Poin)</span>';
+        addPoints(20);
+        speakText('Tepat semua! Kamu hebat.');
+      } else {
+        fb.className = 'feedback show error anim-shake';
+        fb.innerHTML = '<span>✗</span><span>Masih ada pasangan yang keliru. Cek lagi fungsi Linggangan (wadah dulang) dan Tanggui (topi lebar).</span>';
+      }
+    }
+
+    /* -------------------- AKTIVITAS C: SUSUN KATA -------------------- */
+    const TARGET_WORD = 'LINGGANGAN';
+    let currentLetters = [];
+    function initWordPuzzle() {
+      currentLetters = [];
+      document.getElementById('letterAnswer').innerHTML = '';
+      const pool = document.getElementById('letterPool');
+      pool.innerHTML = '';
+      const chars = TARGET_WORD.split('').sort(() => Math.random() - 0.5);
+      chars.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'letter-tile';
+        btn.textContent = ch;
+        btn.onclick = () => {
+          btn.classList.add('used');
+          currentLetters.push(ch);
+          renderWordAnswer();
+        };
+        pool.appendChild(btn);
+      });
+      document.getElementById('wordFeedback').className = 'feedback';
+    }
+    function renderWordAnswer() {
+      const ans = document.getElementById('letterAnswer');
+      ans.innerHTML = currentLetters.map(l => `<span class="letter-tile" style="display:flex;align-items:center;justify-content:center;pointer-events:none;">${l}</span>`).join('');
+    }
+    function checkWordPuzzle() {
+      const fb = document.getElementById('wordFeedback');
+      const guess = currentLetters.join('');
+      if (guess === TARGET_WORD) {
+        fb.className = 'feedback show success anim-bounce';
+        fb.innerHTML = '<span>✓</span><span>Benar sekali! Kata yang tersusun adalah <strong>LINGGANGAN</strong>, dulang kayu khas pendulang intan Banjar. (+20 Poin)</span>';
+        addPoints(20);
+        speakText('Benar sekali! Linggangan.');
+      } else {
+        fb.className = 'feedback show error anim-shake';
+        fb.innerHTML = '<span>✗</span><span>Belum tepat. Petunjuk: Diawali huruf <strong>L-I-N-G...</strong> dan diakhiri <strong>...G-A-N</strong>. Coba ulangi!</span>';
+      }
+    }
+    function resetWordPuzzle() { initWordPuzzle(); }
+
+    /* -------------------- GAME EDUKASI: MISI DULANG INTAN -------------------- */
+    const diamondFacts = [
+      'Intan Cempaka ditemukan di lapisan tanah berpasir yang disebut lapisan purba.',
+      'Masyarakat Banjar menyebut batu intan kasar yang baru didulang sebagai "galuh".',
+      'Kota Martapura terkenal sebagai pusat pengasahan dan pasar batu permata di Kalimantan Selatan.',
+      'Linggangan diputar perlahan agar lumpur hanyut dan batu intan mengendap di tengah.',
+      'Kesabaran dan kerja sama (gotong royong) adalah kunci sukses para pendulang tradisional.'
+    ];
+    let diamondsFound = 0;
+    function initDiamondGame() {
+      diamondsFound = 0;
+      document.getElementById('diamondCount').textContent = '0';
+      document.getElementById('gameFeedback').className = 'feedback';
+      const grid = document.getElementById('riverGrid');
+      grid.innerHTML = '';
+      // 8 gundukan: 5 berisi intan, 3 pasir biasa
+      const slots = [true, true, true, true, true, false, false, false].sort(() => Math.random() - 0.5);
+      slots.forEach((hasDiamond, i) => {
+        const btn = document.createElement('button');
+        btn.className = 'mound-btn';
+        btn.innerHTML = `<span style="font-size:2rem;">🏜️</span><span>Gundukan ${i + 1}</span>`;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          const fb = document.getElementById('gameFeedback');
+          if (hasDiamond && diamondsFound < 5) {
+            const fact = diamondFacts[diamondsFound];
+            diamondsFound++;
+            btn.classList.add('dug-diamond', 'anim-bounce');
+            btn.innerHTML = `<span style="font-size:2rem;">💎</span><span>Intan!</span>`;
+            document.getElementById('diamondCount').textContent = diamondsFound;
+            fb.className = 'feedback show success';
+            fb.innerHTML = `<span>💎</span><span><strong>Fakta Intan #${diamondsFound}:</strong> ${fact} (+10 Poin)</span>`;
+            addPoints(10);
+            speakText('Hore! Kamu menemukan intan pengetahuan.');
+          } else {
+            btn.classList.add('dug-empty');
+            btn.innerHTML = `<span style="font-size:2rem;">🪨</span><span>Kerikil Biasa</span>`;
+            fb.className = 'feedback show error';
+            fb.innerHTML = '<span>✗</span><span>Wah, baru kerikil biasa. Ayo coba dulang gundukan lainnya!</span>';
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    /* -------------------- LATIHAN CEPAT (WITH HINTS) -------------------- */
+    const latihanData = [
+      {
+        q: '1. Di daerah mana lokasi pendulangan intan tradisional paling terkenal di Kalimantan Selatan?',
+        opts: ['Cempaka (Banjarbaru)', 'Pantai Senggigi', 'Dataran Tinggi Dieng'],
+        ans: 0,
+        hint: 'Lokasinya berada di dekat Kota Banjarbaru dan Martapura.'
+      },
+      {
+        q: '2. Mengapa linggangan diputar perlahan di atas air saat mendulang?',
+        opts: ['Agar airnya habis semua', 'Agar lumpur ringan hanyut dan intan mengendap di tengah', 'Agar batu intan pecah menjadi pasir'],
+        ans: 1,
+        hint: 'Ingat sifat batu intan yang lebih berat daripada lumpur.'
+      },
+      {
+        q: '3. Sikap baik apa yang harus dimiliki seorang pendulang intan?',
+        opts: ['Mudah marah dan terburu-buru', 'Sabar, tekun, dan jujur', 'Suka bekerja sendirian saja'],
+        ans: 1,
+        hint: 'Mencari intan butuh ketelitian dan kepercayaan dalam kelompok.'
+      }
+    ];
+    function renderLatihan() {
+      const box = document.getElementById('latihanContainer');
+      box.innerHTML = '';
+      latihanData.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'info-card';
+        card.style.flexDirection = 'column';
+        card.style.marginBottom = '16px';
+        card.innerHTML = `<p style="font-weight:700; margin-bottom:10px;">${item.q}</p>`;
+        const fb = document.createElement('div');
+        fb.className = 'feedback';
+        item.opts.forEach((opt, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'option-btn';
+          btn.textContent = opt;
+          btn.onclick = () => {
+            if (oi === item.ans) {
+              btn.classList.add('correct');
+              fb.className = 'feedback show success';
+              fb.innerHTML = '<span>✓</span><span>Benar sekali! Pemahamanmu mantap. (+5 Poin)</span>';
+              addPoints(5);
+            } else {
+              btn.classList.add('wrong');
+              fb.className = 'feedback show error';
+              fb.innerHTML = `<span>✗</span><span>Belum tepat. <strong>Petunjuk:</strong> ${item.hint} Coba lagi ya!</span>`;
+            }
+          };
+          card.appendChild(btn);
+        });
+        card.appendChild(fb);
+        box.appendChild(card);
+      });
+    }
+
+    /* -------------------- KUIS AKHIR (10 SOAL) -------------------- */
+    const quizData = [
+      { q: 'Pekerjaan tradisional masyarakat Banjar untuk mencari batu intan dengan dulang kayu disebut...', opts: ['Bertani', 'Pendulangan intan', 'Melukis', 'Menenun'], ans: 1, exp: 'Pendulangan intan adalah tradisi mencari intan di dalam tanah berpasir.' },
+      { q: 'Daerah yang paling terkenal sebagai tempat pendulangan intan di Kalimantan Selatan adalah...', opts: ['Cempaka', 'Banjarmasin Barat', 'Tanjung', 'Amuntai'], ans: 0, exp: 'Desa Cempaka di Banjarbaru terkenal sebagai sentra pendulangan intan tradisional.' },
+      { q: 'Nama alat kayu berbentuk bulat kerucut dangkal untuk mencuci tanah saat mendulang adalah...', opts: ['Tanggui', 'Linggangan', 'Cangkul', 'Bubu'], ans: 1, exp: 'Linggangan adalah dulang kayu khas pendulang intan Banjar.' },
+      { q: 'Fungsi utama Tanggui bagi para pendulang intan adalah...', opts: ['Wadah menaruh intan', 'Menggali tanah', 'Melindungi kepala dari panas matahari', 'Menangkap ikan'], ans: 2, exp: 'Tanggui adalah topi lebar anyaman khas Banjar penahan terik matahari.' },
+      { q: 'Sebutan tradisional masyarakat Banjar untuk batu intan kasar yang baru ditemukan adalah...', opts: ['Galuh', 'Kambang', 'Wadai', 'Paung'], ans: 0, exp: 'Istilah tradisional untuk batu intan kasar adalah galuh.' },
+      { q: 'Langkah pertama sebelum mencuci tanah di dalam linggangan adalah...', opts: ['Menjual batu intan', 'Menggali tanah hingga mencapai lapisan pasir berkerikil', 'Mengeringkan dulang', 'Menghias intan'], ans: 1, exp: 'Pendulang harus menggali tanah dulu untuk mengambil pasir yang mengandung intan.' },
+      { q: 'Saat linggangan diputar di atas air, apa yang terjadi pada lumpur ringan?', opts: ['Hanyut terbawa air', 'Berubah menjadi intan', 'Menempel di topi', 'Membeku'], ans: 0, exp: 'Lumpur ringan hanyut terbawa air, sedangkan kerikil berat mengendap.' },
+      { q: 'Kota yang terkenal sebagai pusat pengasahan dan pasar batu permata di Kalsel adalah...', opts: ['Martapura', 'Barabai', 'Rantau', 'Marabahan'], ans: 0, exp: 'Martapura dikenal luas sebagai Kota Intan.' },
+      { q: 'Nilai luhur yang paling terlihat saat pendulang bekerja bersama menggali tanah adalah...', opts: ['Gotong royong', 'Egois', 'Bermalas-malasan', 'Sombong'], ans: 0, exp: 'Para pendulang saling membantu dengan semangat gotong royong.' },
+      { q: 'Mengapa batu intan tidak langsung berkilau indah saat baru ditemukan dari tanah?', opts: ['Karena masih berupa batu kasar dan harus diasah terlebih dahulu', 'Karena harus dicat dulu', 'Karena terbuat dari es', 'Karena disimpan di lemari'], ans: 0, exp: 'Intan mentah tampak kasar dan baru berkilau maksimal setelah diasah oleh pengrajin.' }
+    ];
+    let qIdx = 0;
+    let qCorrect = 0;
+    let qWrong = 0;
+
+    function renderQuizQuestion() {
+      const item = quizData[qIdx];
+      document.getElementById('quizCounter').textContent = `Soal ${qIdx + 1} dari ${quizData.length}`;
+      document.getElementById('quizScoreLive').textContent = `Benar: ${qCorrect}`;
+      document.getElementById('quizProgressBar').style.width = `${((qIdx + 1) / quizData.length) * 100}%`;
+      document.getElementById('quizFeedback').className = 'feedback';
+      document.getElementById('btnNextQuiz').style.display = 'none';
+
+      const stage = document.getElementById('quizStage');
+      stage.innerHTML = `<h3 style="font-size:1.3rem; margin-bottom:14px;">${qIdx + 1}. ${item.q}</h3>`;
+      item.opts.forEach((opt, oi) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = `${String.fromCharCode(65 + oi)}. ${opt}`;
+        btn.onclick = () => answerQuiz(oi, btn);
+        stage.appendChild(btn);
+      });
+    }
+    function answerQuiz(chosen, btn) {
+      const item = quizData[qIdx];
+      document.querySelectorAll('#quizStage .option-btn').forEach(b => b.disabled = true);
+      const fb = document.getElementById('quizFeedback');
+      if (chosen === item.ans) {
+        btn.classList.add('correct', 'anim-bounce');
+        qCorrect++;
+        addPoints(10);
+        fb.className = 'feedback show success';
+        fb.innerHTML = `<span>✓</span><span><strong>Benar!</strong> ${item.exp}</span>`;
+      } else {
+        btn.classList.add('wrong', 'anim-shake');
+        qWrong++;
+        fb.className = 'feedback show error';
+        fb.innerHTML = `<span>✗</span><span><strong>Belum tepat.</strong> ${item.exp}</span>`;
+      }
+      document.getElementById('quizScoreLive').textContent = `Benar: ${qCorrect}`;
+      const nextBtn = document.getElementById('btnNextQuiz');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = (qIdx === quizData.length - 1) ? 'Lihat Hasil Akhir 🏆' : 'Soal Berikutnya ➡';
+    }
+    function nextQuizQuestion() {
+      if (qIdx < quizData.length - 1) {
+        qIdx++;
+        renderQuizQuestion();
+      } else {
+        state.quizCorrect = qCorrect;
+        state.quizWrong = qWrong;
+        state.quizDone = true;
+        state.quizTimeSec = quizStartTimestamp ? Math.max(1, Math.round((Date.now() - quizStartTimestamp) / 1000)) : 0;
+        saveState();
+        goToPage('hasil');
+      }
+    }
+    function resetQuiz() {
+      qIdx = 0; qCorrect = 0; qWrong = 0;
+      quizStartTimestamp = Date.now();
+      renderQuizQuestion();
+    }
+
+    /* -------------------- HASIL BELAJAR -------------------- */
+    function renderResultPage() {
+      const score = state.quizCorrect * 10;
+      document.getElementById('finalScoreCircle').textContent = score;
+      document.getElementById('resCorrect').textContent = state.quizCorrect;
+      document.getElementById('resWrong').textContent = state.quizWrong;
+      document.getElementById('resPoints').textContent = state.points;
+      document.getElementById('resTime').textContent = state.quizTimeSec + ' dtk';
+
+      const title = document.getElementById('resultBadgeTitle');
+      const rec = document.getElementById('resultRecommendation');
+      if (!state.quizDone) {
+        title.textContent = 'Ayo Selesaikan Kuis!';
+      } else if (score >= 80) {
+        title.textContent = '💎 Badge: Pendulang Handal!';
+        rec.innerHTML = '<strong>Luar Biasa!</strong> Kamu menguasai proses pendulangan intan dan nilai budaya Banjar dengan sangat baik.';
+      } else if (score >= 60) {
+        title.textContent = '🌟 Badge: Penjelajah Hebat!';
+        rec.innerHTML = '<strong>Bagus Sekali!</strong> Kamu sudah paham sebagian besar materi. Boleh baca kembali tab <em>Urutan Proses</em> untuk skor sempurna!';
+      } else {
+        title.textContent = '💪 Badge: Tetap Semangat!';
+        rec.innerHTML = '<strong>Jangan Menyerah!</strong> Coba pelajari kembali halaman <em>Materi</em> dan mainkan <em>Game Dulang Intan</em> sebelum mengulang kuis ya.';
+      }
+    }
+
+    /* -------------------- REFLEKSI -------------------- */
+    let selectedEmoji = '';
+    let selectedRating = 0;
+    function selectEmoji(label, btn) {
+      selectedEmoji = label;
+      document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setRating(n) {
+      selectedRating = n;
+      document.querySelectorAll('.star-btn').forEach((s, i) => s.classList.toggle('active', i < n));
+    }
+    function saveReflection() {
+      const fb = document.getElementById('refleksiFeedback');
+      fb.className = 'feedback show success anim-bounce';
+      fb.innerHTML = `<span>✓</span><span>Terima kasih atas refleksimu (${selectedEmoji || 'Semangat belajar'}, ${selectedRating}/5 bintang)! Terus bangga dengan budaya Banjar!</span>`;
+      addPoints(10);
+      speakText('Terima kasih atas refleksimu! Kamu hebat hari ini.');
+    }
+
+    /* -------------------- RESET TOTAL -------------------- */
+    function resetAllProgress() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = { points: 0, visited: ['beranda'], audioEnabled: true, quizCorrect: 0, quizWrong: 0, quizTimeSec: 0, quizDone: false };
+      qIdx = 0; qCorrect = 0; qWrong = 0; quizStartTimestamp = null;
+      updateHUD();
+      initOrderActivity();
+      initWordPuzzle();
+      initDiamondGame();
+      renderQuizQuestion();
+      goToPage('beranda');
+    }
+
+    /* -------------------- INISIALISASI -------------------- */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderAllMascots();
+      initOrderActivity();
+      initWordPuzzle();
+      initDiamondGame();
+      renderLatihan();
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
